@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>QM-03 CBT | Set 27 — Gaskets — ASME B16.20 & B16.21</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1b2a;color:#e0e6f0;min-height:100%}
+
+/* HEADER */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:#1a2a3a;border-bottom:3px solid #00cc88;
+  padding:10px 16px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;
+}
+.hdr-title{font-size:1rem;font-weight:700;color:#00cc88}
+.hdr-sub{font-size:0.72rem;color:#8aa0b8;margin-top:2px}
+#timer-box{background:#1e3a5a;border:2px solid #00cc88;border-radius:8px;padding:4px 14px;text-align:center;min-width:90px}
+#timer{font-size:1.3rem;font-weight:700;color:#00ff88;letter-spacing:2px;display:block}
+.timer-lbl{font-size:0.65rem;color:#6080a0}
+#timer.warn{color:#ffaa00}
+#timer.crit{color:#ff4444;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* NAV GRID — compact bar */
+.nav-wrap{background:#111e2d;border-bottom:1px solid #1e3a5a;padding:10px 14px}
+.nav-label{font-size:0.72rem;color:#00cc88;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;font-weight:600}
+.nav-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+@media(max-width:520px){.nav-grid{grid-template-columns:repeat(8,1fr)}}
+.nb{
+  background:#1a2a3a;border:1px solid #2a3f55;border-radius:4px;
+  padding:5px 2px;font-size:0.72rem;cursor:pointer;color:#8aa0b8;
+  text-align:center;-webkit-tap-highlight-color:transparent;
+}
+.nb:hover{background:#1e3a5a;color:#fff}
+.nb.active{background:#00cc88;color:#000;border-color:#00cc88;font-weight:700}
+.nb.done{background:#1e4d2a;border-color:#00c853;color:#00ff88}
+.nb.done.active{background:#00cc88;color:#000}
+.nav-status{font-size:0.72rem;color:#6080a0;margin-top:7px}
+.nav-status b{color:#00cc88}
+
+/* MAIN CONTENT */
+.page-content{padding:18px 16px 40px;max-width:860px;margin:0 auto}
+
+/* PROGRESS */
+.progress-wrap{background:#1a2a3a;border-radius:4px;height:5px;margin-bottom:18px;overflow:hidden}
+.progress-bar{background:#00cc88;height:100%;transition:width 0.4s;border-radius:4px}
+
+/* QUESTION */
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.q-badge{background:#00cc88;color:#000;font-weight:700;font-size:0.78rem;padding:3px 12px;border-radius:20px}
+.q-topic{font-size:0.72rem;color:#6080a0;font-style:italic}
+.q-text{
+  font-size:1rem;line-height:1.65;color:#dde6f0;
+  padding:14px 16px;background:#111e2d;
+  border-left:4px solid #00cc88;border-radius:0 8px 8px 0;
+  margin-bottom:16px;
+}
+
+/* OPTIONS */
+.options-list{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.opt{
+  display:flex;align-items:flex-start;gap:11px;
+  background:#1a2a3a;border:2px solid #2a3f55;border-radius:8px;
+  padding:12px 14px;cursor:pointer;text-align:left;
+  color:#ccd8e8;font-size:0.93rem;line-height:1.5;
+  transition:background 0.15s,border-color 0.15s;
+  -webkit-tap-highlight-color:transparent;width:100%;
+}
+.opt:hover:not([disabled]){background:#1e3a5a;border-color:#00cc88;color:#fff}
+.opt-lbl{
+  background:#0d1520;color:#00cc88;font-weight:700;
+  min-width:26px;height:26px;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.82rem;flex-shrink:0;margin-top:1px;
+}
+.opt.correct{background:#0d3320;border-color:#00c853;color:#00ff88}
+.opt.correct .opt-lbl{background:#00c853;color:#000}
+.opt.wrong{background:#3d0f0f;border-color:#ff4444;color:#ff7070}
+.opt.wrong .opt-lbl{background:#ff4444;color:#fff}
+
+/* EXPLANATION */
+.explanation{
+  display:none;
+  background:#0d1520;border:1px solid #00cc88;border-radius:8px;
+  padding:14px;margin-bottom:16px;
+}
+.exp-header{color:#00cc88;font-size:0.85rem;font-weight:600;margin-bottom:7px}
+.exp-body{font-size:0.88rem;line-height:1.6;color:#b8cce0}
+.exp-src{margin-top:8px;font-size:0.72rem;color:#506880;border-top:1px solid #1a2a3a;padding-top:7px}
+
+/* NAV BUTTONS */
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  padding:10px 20px;border:none;border-radius:6px;
+  cursor:pointer;font-size:0.88rem;font-weight:600;
+  -webkit-tap-highlight-color:transparent;flex:1;min-width:100px;
+}
+.btn-prev{background:#1e3a5a;color:#8aa0b8;border:1px solid #2a4f6a}
+.btn-prev:hover{background:#2a4f6a;color:#fff}
+.btn-next{background:#00cc88;color:#000}
+.btn-finish{background:#ff4488;color:#fff;font-weight:700}
+
+/* RESULTS */
+.results-screen{display:none;padding:24px 16px 40px;max-width:700px;margin:0 auto;text-align:center}
+.res-emoji{font-size:3.5rem;display:block;margin-bottom:10px}
+.res-score{font-size:2.6rem;font-weight:700;margin-bottom:6px}
+.pass{color:#00ff88}.fail{color:#ff4444}
+.res-msg{font-size:1rem;margin-bottom:4px}
+.res-hint{color:#6080a0;font-size:0.82rem;margin-bottom:20px}
+.breakdown{background:#111e2d;border-radius:10px;padding:16px;margin:16px 0;text-align:left}
+.breakdown h3{color:#00cc88;font-size:0.9rem;margin-bottom:10px}
+.t-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1e3a5a;font-size:0.85rem}
+.t-row:last-child{border-bottom:none}
+.sg{color:#00ff88}.so{color:#ffaa00}.sb{color:#ff4444}
+.nav-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.nl{background:#1a2a3a;border:1px solid #2a4f6a;color:#8aa0b8;padding:8px 16px;border-radius:6px;font-size:0.82rem;text-decoration:none}
+.nl:hover{background:#2a4f6a;color:#fff}
+.nl.primary{background:#00cc88;color:#000;font-weight:600}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div>
+    <div class="hdr-title">QM-03 CBT — Set 27</div>
+    <div class="hdr-sub">RTJ (R/RX/BX) | Spiral Wound Gaskets | Non-Metallic Flat Gaskets | Selection & Testing</div>
+  </div>
+  <div id="timer-box">
+    <span class="timer-lbl">TIME LEFT</span>
+    <span id="timer">60:00</span>
+  </div>
+</header>
+
+<!-- NAV GRID -->
+<div class="nav-wrap">
+  <div class="nav-label">Question Navigator</div>
+  <div class="nav-grid" id="nav-grid"></div>
+  <div class="nav-status" id="nav-status"></div>
+</div>
+
+<!-- EXAM SCREEN -->
+<div id="exam-screen">
+  <div class="page-content">
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+    </div>
+
+    <div id="q-section">
+      <div class="q-header">
+        <span class="q-badge" id="q-badge">Q 1 / 41</span>
+        <span class="q-topic" id="q-topic"></span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options-list" id="options-area"></div>
+
+      <div class="explanation" id="explanation">
+        <div class="exp-header" id="exp-header"></div>
+        <div class="exp-body" id="exp-body"></div>
+        <div class="exp-src" id="exp-src"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-prev" id="btn-prev" onclick="navigate(-1)">◀ Prev</button>
+        <button class="btn btn-next" id="btn-next" onclick="navigate(1)">Next ▶</button>
+        <button class="btn btn-finish" id="btn-finish" onclick="showResults()" style="display:none">🏁 Finish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div class="results-screen" id="results-screen">
+  <span class="res-emoji" id="res-emoji"></span>
+  <div class="res-score" id="res-score"></div>
+  <div class="res-msg" id="res-msg"></div>
+  <div class="res-hint">Pass mark: 70% (28 / 41)</div>
+  <div class="breakdown" id="breakdown"></div>
+  <div class="nav-links">
+    <a class="nl" href="QM03_Index.html">🏠 Index</a>
+    <a class="nl" href="QM03_Set26.html">◀ Set 26</a>
+    <a class="nl primary" href="QM03_Set28.html">Set 28 ▶</a>
+  </div>
+</div>
+
+<script>const Q=[{q:"The ring groove number on an RTJ flange is indicated as:",o:["The groove number alone", "The groove number PRECEDED BY THE LETTER 'R' (e.g., R24) \u2014 stamped on the flange rim", "The groove number on the flange face", "The groove number at the bottom of the groove"],a:1,t:"RTJ Gaskets",e:"RTJ ring groove identification: the number is preceded by 'R' (e.g., R24, RX35, BX151) stamped on the RIM (edge) of the flange. This allows field identification of the correct gasket number without measuring the groove dimensions.",s:"B16.20 Q1"},
+{q:"The standard for METALLIC GASKETS (RTJ, spiral wound, jacketed) is:",o:["ASME B16.21 (non-metallic flat gaskets)", "ASME B16.5 (flanges and flanged fittings)", "ASME B16.20 \u2014 Metallic Gaskets for Pipe Flanges", "ASME B16.47 (large diameter flanges)"],a:2,t:"Gasket Standards",e:"ASME B16.20 = Metallic Gaskets for Pipe Flanges. Covers: (1) Ring-type joint (RTJ) \u2014 R, RX, BX. (2) Spiral wound gaskets (SWG). (3) Jacketed gaskets. ASME B16.21 = Non-metallic FLAT gaskets. B16.5 covers the flanges themselves.",s:"B16.20 Q3/Q4"},
+{q:"The DIMENSIONAL STANDARD for NON-METALLIC FLAT GASKETS is:",o:["MSS-SP-83", "ASME B16.21 \u2014 Nonmetallic Flat Gaskets for Pipe Flanges", "MSS-SP-97", "ASME B16.47"],a:1,t:"Gasket Standards",e:"ASME B16.21 = Nonmetallic Flat Gaskets for Pipe Flanges. Defines dimensions and tolerances for compressed fibre (CNAF), rubber, PTFE, and graphite sheet gaskets for use with B16.5 and B16.47 flanges.",s:"B16.20 Q20"},
+{q:"No more than _____ shall be used between flange faces when assembling a joint:",o:["ONE GASKET \u2014 only one gasket between any two flange faces", "Two gaskets", "Three gaskets", "No limit"],a:0,t:"Gasket Assembly",e:"Only ONE gasket is permitted between flange faces. More than one creates uneven loading, unpredictable compression, and high leakage risk. Specified in both B16.20 and B16.5 assembly requirements.",s:"B16.20 Q5"},
+{q:"Pressure rating of RX type ring gaskets:",o:["1000\u20132000 psi", "2000\u20135000 psi", "150\u2013900 psi", "1500\u20133000 psi"],a:1,t:"RTJ Gaskets",e:"RX ring gaskets are rated for pressure classes in the 2000\u20135000 psi range. R rings = 900\u20132500 lb classes. BX rings = up to 15,000+ psi (API 6BX wellhead flanges). RX gaskets are pressure-energized designs.",s:"B16.20 Q6"},
+{q:"Most common TESTING METHOD for gaskets:",o:["PMI", "Hardness", "COMPRESSION TEST \u2014 verifies compressibility, recovery, and creep resistance", "Leak test"],a:2,t:"Gasket Testing",e:"Compression test = most common gasket test. Measures: compressibility (% compression under load), recovery (spring-back %), and creep relaxation (load loss over time). These three properties determine sealing performance in service.",s:"B16.20 Q7"},
+{q:"Spiral wound gaskets are MORE RESILIENT than flat sheet gaskets because:",o:["Made of solid metal", "LESS SUSCEPTIBLE TO CREEP AND DEFORMATION \u2014 the metal V-winding springs back under cycling", "Made of Teflon", "Resistant to high temperature only"],a:1,t:"Spiral Wound Gaskets",e:"The alternating metal winding (SS) and filler (graphite/PTFE) structure gives the SWG spring-back recovery. Flat sheet gaskets creep permanently under bolt load. The SWG metal winding maintains recovery force through pressure and temperature cycles, preventing bolt load loss.",s:"B16.20 Q8"},
+{q:"RTJ ring gaskets are made from:",o:["Flat sheet material only", "Forged rings only", "Cast rings only", "ALL OF THE ABOVE \u2014 flat bar stock, forged rings, and cast rings are all used"],a:3,t:"RTJ Gaskets",e:"RTJ ring gaskets can be produced from flat bar (machined to oval/octagonal profile), forged rings (most common for critical applications), or cast rings. Material must be SOFTER than the mating flange groove so the ring deforms to seal.",s:"B16.20 Q9"},
+{q:"Spiral wound gaskets are made of:",o:["CARBON STEEL, STAINLESS STEEL, and FLEXIBLE GRAPHITE (or PTFE) \u2014 metal winding + non-metallic filler", "Nylon and Teflon only", "Polymer matrix only", "None of the above"],a:0,t:"Spiral Wound Gaskets",e:"SWG construction: V-shaped metal winding strip (typically 316SS) alternating with non-metallic filler strip (graphite = most common; PTFE for corrosive; mica for extreme temp). Outer guide ring (CS) and optional inner ring (SS prevents over-compression).",s:"B16.20 Q10"},
+{q:"Solid metal ring gaskets are most durable because:",o:["Resistant to high temperatures", "Made of rubber", "Most expensive", "MADE FROM A SOLID RING OF METAL \u2014 no filler material to degrade"],a:3,t:"RTJ Gaskets",e:"Solid metal RTJ rings (oval or octagonal) = machined from solid bar or forged ring. No composite construction, no filler materials. Maximum durability and reliability. The ring is softer than the flange groove so it deforms to create a metal-to-metal contact seal.",s:"B16.20 Q11"},
+{q:"RTJ gaskets come in which profile shapes:",o:["OVAL or OCTAGONAL \u2014 both are standard RTJ cross-section profiles", "Circular (flat) only", "Rectangular only", "Hexagonal only"],a:0,t:"RTJ Gaskets",e:"RTJ gasket profiles: OVAL (elliptical cross-section, contacts groove on curved surface) and OCTAGONAL (flat-sided, contacts groove on flat surface \u2014 more common, better sealing). RX and BX styles use modified octagonal profiles.",s:"B16.20 Q13"},
+{q:"Graphite packings/gaskets MUST NOT be used where _____ is present:",o:["Caustic material", "Acidic material", "OXYGEN SERVICE \u2014 graphite can ignite in high-purity oxygen", "High temperature service"],a:2,t:"Gasket Materials",e:"Graphite in pure oxygen service = PROHIBITED. Graphite can ignite and undergo violent oxidation especially at elevated pressure/temperature. For oxygen: use PTFE, Inconel, or soft iron gaskets. Graphite is excellent for high-temperature steam and chemical service otherwise.",s:"B16.20 Q14"},
+{q:"RTJ gaskets are primarily used in:",o:["Low-pressure service", "HIGH-PRESSURE service \u2014 Class 900, 1500, 2500, and API 6BX flanges", "Medium-pressure only", "Corrosive service only"],a:1,t:"RTJ Gaskets",e:"RTJ = designed for HIGH-PRESSURE service. The metal ring is compressed into the groove by bolt load creating metal-to-metal seal. Used with Class 900, 1500, 2500, and API BX (10,000+ psi). Not normally used for Class 150 or 300 (raised face with SWG or CNAF preferred).",s:"B16.20 Q15"},
+{q:"R, RX, and BX pressure ratings are marked on which part of the RTJ flange:",o:["The RIM (edge) of the flange", "Both rim and body", "Nowhere \u2014 not marked", "The gasket groove"],a:0,t:"RTJ Gaskets",e:"Per B16.20/API: pressure class rating and ring groove number are marked on the RIM (edge) of the flange. This allows identification with the flange in place in the pipeline. Format: ring groove number preceded by 'R' (e.g., R24).",s:"B16.20 Q16"},
+{q:"Ring-joint gaskets are identified by an R, RX, or BX number relating to:",o:["Flange pressure class only", "FLANGE SIZE (NPS), PRESSURE CLASS, AND APPLICABLE FLANGE STANDARD", "Pipe schedule only", "None of the above"],a:1,t:"RTJ Gaskets",e:"RTJ ring identification: the R/RX/BX number identifies the specific ring for a given NPS, pressure class, and flange standard (B16.5, API 6A, B16.47). Ensures correct gasket installed in correct groove \u2014 wrong ring will not seal properly.",s:"B16.20 Q18"},
+{q:"In a spiral wound gasket, the material between outer ring and inner ring consists of:",o:["Teflon sheet only", "Tungsten wire", "A V-SHAPED STAINLESS STEEL STRIP and NON-METALLIC FILLER alternating layers", "Metallic filler only"],a:2,t:"Spiral Wound Gaskets",e:"SWG winding: V-shaped (or W-shaped) metal strip wound alternately with filler strip. The V-profile provides spring-back resilience. Typically 3 plies of metal-only winding at inner and outer ends to lock filler and prevent unravelling.",s:"B16.20 Q19"},
+{q:"Types of gaskets commonly used in piping:",o:["Sheet gaskets only", "Corrugated metal only", "Ring-type joint only", "ALL OF THE ABOVE \u2014 sheet, corrugated metal, and ring-type gaskets are all used in piping"],a:3,t:"Gasket Types",e:"Common piping gasket types: (1) Sheet/flat gaskets (CNAF, rubber, PTFE). (2) Corrugated metal gaskets. (3) Spiral wound (composite). (4) RTJ (ring-type joint). (5) Kammprofile/Camprofile. (6) Metal jacketed. Selection depends on pressure class, temperature, fluid, and flange facing type.",s:"B16.20 Q21/Q26"},
+{q:"Tolerance for WIDTH of BX ring gaskets:",o:["+0.20mm / -0.00mm (asymmetric \u2014 can be oversized, never undersized)", "\u00b10.20mm", "\u00b10.16mm", "None"],a:0,t:"RTJ Gaskets",e:"BX ring gasket width tolerance per B16.20 = +0.20mm / -0.00mm. Ring can be up to 0.20mm oversized but CANNOT be undersized. Undersized ring would not contact the groove properly and fail to seal. BX rings used for API high-pressure wellhead flanges.",s:"B16.20 Q22"},
+{q:"Spiral wound gasket METAL WINDING STRIP THICKNESS per B16.20:",o:["0.290mm \u00b1 0.040mm", "0.190mm \u00b1 0.040mm", "0.400mm \u00b1 0.040mm", "0.500mm \u00b1 0.040mm"],a:1,t:"Spiral Wound Gaskets",e:"SWG metal winding strip thickness per B16.20 = 0.190mm \u00b1 0.040mm (0.0075\" \u00b1 0.0015\"). This thin strip provides the flexibility and spring-back characteristic of SWG. Thicker strips would reduce resilience and compressibility.",s:"B16.20 Q23"},
+{q:"In a spiral wound gasket, inner windings have how many plies of METAL-ONLY (no filler):",o:["4 plies", "2 plies", "3 plies", "5 plies"],a:2,t:"Spiral Wound Gaskets",e:"SWG inner windings: 3 plies of metal strip without filler at the innermost end (and similarly at the outer end). These solid metal-only end windings lock the alternating filler strips in place and prevent unravelling of the winding during handling and installation.",s:"B16.20 Q24"},
+{q:"Spiral wound gasket INNER RING THICKNESS per B16.20:",o:["2.51mm to 3.49mm", "2.97mm to 3.33mm", "2.81mm to 4.32mm", "1.76mm to 2.91mm"],a:1,t:"Spiral Wound Gaskets",e:"SWG inner ring thickness per B16.20 = 2.97mm to 3.33mm (~3mm nominal). The inner ring prevents over-compression of the spiral wound element. It contacts the pipe bore and limits how far the outer ring can be compressed inward.",s:"B16.20 Q25"},
+{q:"Ring gasket number R-11 is suitable for:",o:["\u00be\" Class 300\u2013600", "1\" Class 900", "\u00bd\" CLASS 300\u2013600", "1\u00bd\" Class 150"],a:2,t:"RTJ Gaskets",e:"Ring gasket R-11 = \u00bd\" NPS, Class 300 to 600 per B16.20 Table 1. The R-number must match the groove number stamped on the flange rim. Inspector verifies correct ring gasket is selected before installation.",s:"B16.20 Q27/Q30/Q32"},
+{q:"SOFT IRON ring joint gasket material marking per B16.20:",o:["S", "F5", "D \u2014 the material code for soft (dead soft) iron", "S410"],a:2,t:"RTJ Gaskets",e:"B16.20 material marking codes: D = soft (dead soft) iron. F5 = 5%Cr-0.5%Mo. S or 304 = 304 stainless. S316 = 316 SS. S410 = 410 SS. The code is stamped on the side of the ring for material identification without laboratory analysis.",s:"B16.20 Q28/Q52"},
+{q:"Tolerance for width of flat on OCTAGONAL ring gaskets:",o:["\u00b12.0mm", "\u00b11.6mm", "\u00b10.06mm", "\u00b10.20mm"],a:3,t:"RTJ Gaskets",e:"Octagonal ring gasket flat width tolerance = \u00b10.20mm per B16.20. The flat surfaces contact the groove walls \u2014 close tolerance ensures proper metal-to-metal contact. Deviation beyond \u00b10.20mm prevents proper groove seating and results in leakage.",s:"B16.20 Q29/Q53"},
+{q:"PURPOSE of a gasket in a flanged joint:",o:["Prevent leakage only", "Seal connections only", "Block contaminants only", "ALL OF THE ABOVE \u2014 prevent leakage, seal connections, AND block contaminants"],a:3,t:"Gasket Function",e:"Gasket functions: (1) Prevent leakage \u2014 creates seal between flange faces under bolt load. (2) Seal connections \u2014 fills microscopic surface imperfections on flange faces. (3) Block contaminants from entering the process. Material selection based on: fluid, temperature, pressure, and flange facing type.",s:"B16.20 Q31"},
+{q:"RTJ ring groove SIDE WALL SURFACE FINISH shall not exceed:",o:["125 \u00b5in (3.2 \u00b5m)", "63 \u00b5in (1.6 \u00b5m) \u2014 maximum for ring groove side wall", "250 \u00b5in", "1.6 \u00b5in"],a:1,t:"RTJ Gaskets",e:"RTJ groove side wall (seating surface) max finish = 63 \u00b5in (1.6 \u00b5m) Ra per B16.20 and B16.5. This smooth finish is critical for metal-to-metal sealing contact. Compare: raised face gasket surface = 125\u2013250 \u00b5in serrated finish.",s:"B16.20 Q33"},
+{q:"For a connection between metallic and non-metallic flanges, which gasket is used:",o:["RTJ ring gasket", "FULL FACE GASKET \u2014 extends to outer edge of flange, distributing bolt load evenly", "Ring gasket (inside bolt circle)", "SWG only"],a:1,t:"Gasket Types",e:"Full face gasket: used when one or both flanges are non-metallic (GRP/FRP, lined, flat-faced cast iron). Full face distributes bolt load across the entire flange face preventing cracking of the softer material from concentrated inner ring loading.",s:"B16.20 Q34"},
+{q:"SWG colour coding is a mandatory requirement of ASME B16.20. True or False?",o:["TRUE \u2014 B16.20 mandates specific colour codes", "FALSE \u2014 B16.20 does NOT mandate colour coding; manufacturers may use colours but it is not a standard requirement"],a:1,t:"Spiral Wound Gaskets",e:"FALSE. ASME B16.20 does not mandate colour coding for SWGs. Manufacturers may use colours voluntarily. Some purchasers specify colour codes in their procurement specs. Answer = False per the B16.20 standard.",s:"B16.20 Q45"},
+{q:"Spiral wound gasket classification:",o:["Metallic (solid metal)", "COMPOSITE \u2014 combination of metallic winding and non-metallic filler", "Rubber (elastomeric)", "Non-metallic"],a:1,t:"Spiral Wound Gaskets",e:"SWG = COMPOSITE gasket. Combines metallic winding strips (SS, CS, or Inconel) with non-metallic filler strips (graphite, PTFE, or mica). This composite structure gives both the durability of metal and the sealing compressibility of non-metallic materials.",s:"B16.20 Q50"},
+{q:"RTJ ring gasket hardness relative to mating flange groove:",o:["More hard (harder than flange)", "Equal hardness", "LESS HARD \u2014 softer than mating flange groove", "A and B"],a:2,t:"RTJ Gaskets",e:"Ring joint gasket MUST be softer than the flange groove. The softer ring deforms into the groove under bolt load creating metal-to-metal contact seal. If ring is harder than groove, it damages the groove face instead of sealing. Cannot reuse damaged groove without machining.",s:"B16.20 Q51"},
+{q:"RTJ gaskets are available in R, RX, and BX styles with oval/octagonal profiles. True or False?",o:["TRUE \u2014 R-type comes in oval and octagonal; RX and BX have modified profiles", "False \u2014 only oval exists"],a:0,t:"RTJ Gaskets",e:"TRUE. R-type: both oval and octagonal profiles. RX: modified octagonal with pressure-energizing geometry and optional relief hole. BX: distinct geometry for API high-pressure wellhead flanges (5000\u201320,000 psi). Most modern installations use octagonal for better groove contact.",s:"B16.20 Q54"},
+{q:"Some RX gaskets have PRESSURE RELIEF HOLES. True or False?",o:["TRUE \u2014 RX gaskets may have a pressure-equalising hole on the outer sealing surface", "False \u2014 no ring gaskets ever have holes"],a:0,t:"RTJ Gaskets",e:"TRUE. Some RX ring gaskets have a small pressure-relief or self-energising hole drilled through the cross-section. Purpose: internal pressure acts through the hole to help energise the seal (pressure-assisted sealing). BX rings always incorporate this feature in their design.",s:"B16.20 Q55"},
+{q:"Ring joint gaskets must conform to which standard:",o:["API 574", "ASME B16.5", "ASME B16.20 \u2014 Metallic Gaskets for Pipe Flanges", "ASME B31.3"],a:2,t:"Gasket Standards",e:"Ring joint gaskets must conform to ASME B16.20. B16.5 specifies the flange and groove dimensions. B16.20 specifies the gasket that fits the groove. They work together \u2014 the groove geometry per B16.5 is designed to accept the ring per B16.20.",s:"B16.20 Q56"},
+{q:"Gasket used with HIGH-PRESSURE class flanges in CRITICAL SERVICE:",o:["PTFE sheet gasket", "Spiral wound gasket", "CNAF (compressed non-asbestos fibre)", "RING JOINT (RTJ) GASKET \u2014 metal-to-metal seal for high-pressure critical service"],a:3,t:"Gasket Selection",e:"RTJ = preferred for high-pressure critical service (Class 900, 1500, 2500, API BX/RX). Metal-to-metal contact provides maximum reliability. Class 150\u2013600 raised face: SWG or CNAF. Low-pressure flat face: full face rubber or CNAF. Selection hierarchy: pressure and criticality determine gasket type.",s:"B16.20 Q42"},
+{q:"Most widely used COMPOSITE gasket:",o:["PTFE sheet gasket", "Metal jacketed gasket", "SPIRAL WOUND GASKET (SWG) \u2014 most common composite gasket in process piping worldwide", "Kammprofile/Camprofile gasket"],a:2,t:"Spiral Wound Gaskets",e:"SWG = most widely used composite gasket in oil and gas and petrochemical process piping. Used across a very wide range of pressure classes (150 to 2500), temperatures (-200\u00b0C to 1000\u00b0C with appropriate filler), and process fluids. Very common on raised-face flanges.",s:"B16.20 Q43"},
+{q:"Gasket used with RAISED FACE flanges (inside bolt circle):",o:["No gasket needed", "INSIDE BOLT CIRCLE GASKET \u2014 sits on the raised face area within bolt holes", "Full face gasket", "None of the above"],a:1,t:"Gasket Selection",e:"Raised face flange gasket = inside bolt circle (ring) type. The gasket OD is within the bolt circle, sitting only on the raised face ring area. Bolt holes are outside the gasket OD. Compare: flat face flange uses FULL FACE gasket with bolt hole cutouts. Wrong type on wrong facing = leakage.",s:"B16.20 Q44"},
+{q:"Non-metallic gasket best suited for HIGH-TEMPERATURE service:",o:["GRAPHITE (flexible graphite sheet) \u2014 temperature range up to ~450\u00b0C in most services, up to 650\u00b0C in non-oxidising", "Rubber (elastomeric)", "Compressed non-asbestos fibre (CNAF)", "PTFE (Teflon)"],a:0,t:"Gasket Materials",e:"Flexible graphite = best non-metallic for high temperature. Up to ~450\u00b0C in oxidising, ~650\u00b0C in inert/reducing environments. NOT for oxygen service (ignition risk). Rubber = max ~100\u00b0C. CNAF = up to ~260\u00b0C. PTFE = up to ~260\u00b0C. Graphite also has excellent chemical resistance to almost all process fluids.",s:"B16.20 Q48"},
+{q:"CNAF (compressed non-asbestos fibre) gasket classification:",o:["Metallic gasket", "Composite gasket", "NON-METALLIC GASKET \u2014 fibre-based sheet material without metal winding", "Rubber/elastomeric"],a:2,t:"Gasket Types",e:"CNAF = NON-METALLIC gasket. Made from non-asbestos fibres (aramid, glass, ceramic) bound with elastomer/NBR rubber. No metallic winding. Common for Class 150\u2013600 raised face flanges in non-critical services. Max temp ~260\u00b0C. Must not be used where blow-out resistance is critical.",s:"B16.20 Q47"},
+{q:"LOW TENSION BOLTS are used for metallic ring joint gaskets. True or False?",o:["True \u2014 low tension is sufficient for RTJ", "FALSE \u2014 HIGH TENSION (high bolt torque/load) is REQUIRED for metallic RTJ gaskets to achieve metal-to-metal seal"],a:1,t:"RTJ Gaskets",e:"FALSE. RTJ metallic ring gaskets REQUIRE HIGH BOLT LOADS to compress the metal ring into the groove and achieve metal-to-metal contact sealing. Low tension bolts cannot develop the required contact stress. High-strength studs (A193 B7) and controlled torquing to engineering-specified values are mandatory for RTJ flanges.",s:"B16.20 Q41"},
+{q:"Most common FILLER MATERIALS in spiral wound gasket windings:",o:["Graphite only", "PTFE only", "Mica only", "ALL OF THE ABOVE \u2014 graphite, PTFE, and mica are all commonly used SWG fillers"],a:3,t:"Spiral Wound Gaskets",e:"Common SWG fillers: (1) GRAPHITE \u2014 most common; excellent high-temp and chemical resistance. (2) PTFE \u2014 for corrosive chemical service (acids, solvents). (3) MICA \u2014 for very high temperatures (>500\u00b0C). Filler identified by colour stripe on edge of outer ring per manufacturer's colour code.",s:"B16.20 Q37"},
+{q:"SWG use is RESTRICTED by ASME B16.5 for which flange type:",o:["CLASS 150 FLANGES OTHER THAN WELDING NECK AND LAPPED JOINT types", "Class 300 rating slip-on flanges", "Class 400 flat face flanges", "No restrictions \u2014 SWG can be used on all flange types"],a:0,t:"Gasket Selection",e:"B16.5 restricts SWG on Class 150 flanges EXCEPT for welding neck and lapped joint types. Reason: Class 150 slip-on and threaded flanges do not develop enough bolt load to properly compress an SWG without leakage risk. Use CNAF or flat sheet gaskets on Class 150 slip-on/threaded flanges.",s:"B16.20 Q39"}];</script>
+
+<script>
+let cur=0,tL=3600,ti=null;
+const ans=new Array(Q.length).fill(null);
+
+function startTimer(){
+  ti=setInterval(()=>{
+    tL--;
+    if(tL<=0){clearInterval(ti);showResults();return;}
+    const m=String(Math.floor(tL/60)).padStart(2,'0');
+    const s=String(tL%60).padStart(2,'0');
+    const el=document.getElementById('timer');
+    el.textContent=m+':'+s;
+    if(tL<=300)el.className='crit';
+    else if(tL<=600)el.className='warn';
+    else el.className='';
+  },1000);
+}
+
+function buildNav(){
+  const g=document.getElementById('nav-grid');
+  g.innerHTML='';
+  Q.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='nb'+(i===cur?' active':'')+(ans[i]!==null?' done':'');
+    b.textContent=i+1;
+    b.setAttribute('aria-label','Question '+(i+1));
+    b.onclick=()=>goTo(i);
+    g.appendChild(b);
+  });
+  const done=ans.filter(x=>x!==null).length;
+  document.getElementById('nav-status').innerHTML=
+    `<b>${done}</b> answered &nbsp;·&nbsp; <b>${Q.length-done}</b> remaining`;
+}
+
+function renderQ(){
+  const q=Q[cur];
+  document.getElementById('q-badge').textContent=`Q ${cur+1} / ${Q.length}`;
+  document.getElementById('q-topic').textContent=q.t;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('progress-bar').style.width=((cur+1)/Q.length*100)+'%';
+
+  const area=document.getElementById('options-area');
+  area.innerHTML='';
+  q.o.forEach((op,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    const lbl=document.createElement('span');
+    lbl.className='opt-lbl';
+    lbl.textContent=String.fromCharCode(65+i);
+    const tx=document.createElement('span');
+    tx.textContent=op;
+    btn.appendChild(lbl);
+    btn.appendChild(tx);
+    if(ans[cur]!==null){
+      btn.disabled=true;
+      if(i===q.a)btn.classList.add('correct');
+      else if(i===ans[cur])btn.classList.add('wrong');
+    }
+    btn.onclick=()=>select(i);
+    area.appendChild(btn);
+  });
+
+  const ex=document.getElementById('explanation');
+  if(ans[cur]!==null){
+    const ok=ans[cur]===q.a;
+    document.getElementById('exp-header').innerHTML=
+      (ok?'✅ Correct!':'❌ Incorrect')+
+      ' &nbsp;—&nbsp; Answer: <strong>'+String.fromCharCode(65+q.a)+'</strong>';
+    document.getElementById('exp-body').textContent=q.e;
+    document.getElementById('exp-src').textContent='📚 '+q.s;
+    ex.style.display='block';
+  } else {
+    ex.style.display='none';
+  }
+
+  document.getElementById('btn-prev').style.display=cur===0?'none':'';
+  const last=cur===Q.length-1;
+  document.getElementById('btn-next').style.display=last?'none':'';
+  document.getElementById('btn-finish').style.display=last?'':'none';
+
+  buildNav();
+  // Scroll content into view on mobile
+  document.getElementById('q-section').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function select(i){
+  if(ans[cur]!==null)return;
+  ans[cur]=i;
+  renderQ();
+}
+function goTo(i){cur=i;renderQ();}
+function navigate(d){const n=cur+d;if(n>=0&&n<Q.length){cur=n;renderQ();}}
+
+function showResults(){
+  clearInterval(ti);
+  document.getElementById('exam-screen').style.display='none';
+  document.getElementById('results-screen').style.display='block';
+  window.scrollTo(0,0);
+
+  let ok=0;const tm={};
+  Q.forEach((q,i)=>{
+    const c=ans[i]===q.a;
+    if(c)ok++;
+    if(!tm[q.t])tm[q.t]={c:0,t:0};
+    tm[q.t].t++;if(c)tm[q.t].c++;
+  });
+  const p=Math.round(ok/Q.length*100),pass=p>=70;
+  document.getElementById('res-emoji').textContent=pass?'🏆':'📋';
+  document.getElementById('res-score').textContent=ok+' / '+Q.length+' ('+p+'%)';
+  document.getElementById('res-score').className='res-score '+(pass?'pass':'fail');
+  document.getElementById('res-msg').innerHTML=pass
+    ?'<span style="color:#00ff88">✅ PASSED</span>'
+    :'<span style="color:#ff4444">❌ DID NOT PASS — review weak topics and retry</span>';
+
+  let rows='<h3>📊 Score by Topic</h3>';
+  Object.entries(tm).sort((a,b)=>b[1].t-a[1].t).forEach(([t,v])=>{
+    const p2=Math.round(v.c/v.t*100);
+    const cls=p2>=80?'sg':p2>=60?'so':'sb';
+    rows+=`<div class="t-row"><span>${t}</span><span class="${cls}">${v.c}/${v.t} (${p2}%)</span></div>`;
+  });
+  document.getElementById('breakdown').innerHTML=rows;
+}
+
+window.onload=()=>{renderQ();startTimer();buildNav();};
+</script>
+
+</body>
+</html>
